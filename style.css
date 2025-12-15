@@ -1,0 +1,318 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    transition: background-color 0.3s ease;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+h1 {
+    color: #333;
+}
+
+.theme-controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.icon-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    background-color: #6c757d;
+}
+
+.icon-btn:hover {
+    background-color: #545b62;
+}
+
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.tasks-container h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.tasks-list {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    border-left: 4px solid #007bff;
+    transition: all 0.3s ease;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-text {
+    font-size: 16px;
+    color: #333;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-btn {
+    background-color: #28a745;
+}
+
+.edit-btn:hover {
+    background-color: #218838;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Selectores de color */
+.color-picker {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    max-width: 500px;
+    width: 90%;
+}
+
+.color-picker h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.simple-colors {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.simple-colors .color-option {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+}
+
+.extended-colors {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.color-option:hover {
+    transform: scale(1.2);
+    border-color: #333;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.color-option.selected {
+    border: 3px solid #000;
+    transform: scale(1.1);
+}
+
+.special-options {
+    margin-bottom: 20px;
+}
+
+.random-btn {
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceff, #ffce96);
+    background-size: 400% 400%;
+    animation: gradientShift 3s ease infinite;
+    font-weight: bold;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.random-btn:hover {
+    animation: gradientShift 1s ease infinite;
+    transform: translateY(-2px);
+}
+
+#closeBgColorPicker, #closeTableColorPicker {
+    background-color: #6c757d;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#closeBgColorPicker:hover, #closeTableColorPicker:hover {
+    background-color: #545b62;
+}
+
+.task-editing {
+    background-color: #fff3cd !important;
+}
+
+.no-tasks {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 20px;
+}
+
+.task-item.random-color {
+    background: linear-gradient(135deg, var(--color1), var(--color2));
+    color: white;
+    border-left: 4px solid rgba(255,255,255,0.5);
+}
+
+.task-item.random-color .task-text {
+    color: white;
+    font-weight: bold;
+}
+
+.task-item.random-color small {
+    color: rgba(255,255,255,0.8);
+}
+
+.extended-colors::-webkit-scrollbar {
+    width: 8px;
+}
+
+.extended-colors::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.extended-colors::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.extended-colors::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+@media (max-width: 768px) {
+    .extended-colors {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .color-option {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .extended-colors {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .theme-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .simple-colors {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .simple-colors .color-option {
+        width: 60px;
+        height: 60px;
+    }
+}

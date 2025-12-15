@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gestor de Tareas</h1>
+            <div class="theme-controls">
+                <button id="changeBgColor" class="icon-btn" title="Cambiar color de fondo">
+                    <i class="fas fa-fill-drip"></i>
+                </button>
+                <button id="changeTableColor" class="icon-btn" title="Cambiar color de tablas">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="add-task">
+            <input type="text" id="taskInput" placeholder="Nueva tarea...">
+            <button id="addTaskBtn">Agregar Tarea</button>
+        </div>
+
+        <div class="tasks-container">
+            <h2>Lista de Tareas</h2>
+            <div id="tasksList" class="tasks-list">
+             
+            </div>
+        </div>
+
+        
+        <div class="color-picker" id="bgColorPicker" style="display: none;">
+            <h3>Color de fondo:</h3>
+            <div class="color-options simple-colors">
+                <div class="color-option" data-color="#ffffff" style="background-color: #ffffff;" title="Blanco"></div>
+                <div class="color-option" data-color="#000000" style="background-color: #000000;" title="Negro"></div>
+            </div>
+            <button id="closeBgColorPicker">Cerrar</button>
+        </div>
+
+        
+        <div class="color-picker" id="tableColorPicker" style="display: none;">
+            <h3>Color de las tablas:</h3>
+            
+            <div class="special-options">
+                <button id="randomColorsBtn" class="random-btn">
+                    <i class="fas fa-shuffle"></i> Mezcla de Colores Aleatorios
+                </button>
+            </div>
+            
+            <div class="color-options extended-colors" id="tableColorOptions">
+                
+            </div>
+            
+            <button id="closeTableColorPicker">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
